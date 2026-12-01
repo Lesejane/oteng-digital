@@ -7,7 +7,7 @@
    ========================================================= */
 const CONTACT = {
   whatsapp: "27710335227",
-  email: "",
+  email: "otengdigital@gmail.com",
 };
 
 /* ---------- Contact buttons ---------- */
@@ -29,6 +29,15 @@ const CONTACT = {
       return;
     }
     el.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Website quote")}`;
+  });
+
+  document.querySelectorAll("[data-email-text]").forEach((el) => {
+    if (!CONTACT.email) return;
+    el.textContent = "Or email me directly at ";
+    const strong = document.createElement("strong");
+    strong.textContent = CONTACT.email;
+    el.appendChild(strong);
+    el.hidden = false;
   });
 })();
 

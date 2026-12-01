@@ -618,6 +618,14 @@ a { color: inherit; }
   margin-bottom: 2rem;
 }
 
+.email-line {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.email-line strong { color: var(--text); user-select: all; }
+
 /* ---------- Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--border);

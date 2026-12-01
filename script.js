@@ -6,7 +6,7 @@
    Leave a value as "" to hide that option for now.
    ========================================================= */
 const CONTACT = {
-  whatsapp: "",
+  whatsapp: "27710335227",
   email: "",
 };
 

@@ -643,6 +643,215 @@ a { color: inherit; }
 .footer-inner a { color: var(--muted); }
 .footer-inner a:hover { color: var(--primary); }
 
+/* =========================================================
+   ANIMATIONS
+   All motion is switched off for people who ask their device
+   for "reduced motion" (see the media query further down).
+   ========================================================= */
+
+/* Hero: text rises in one line after another */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-anim {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 0.12s + 0.1s);
+}
+
+/* Hero: green underline sweeps under "more customers" */
+@keyframes underline-sweep {
+  from { background-size: 0% 0.14em; }
+  to   { background-size: 100% 0.14em; }
+}
+.highlight {
+  background-image: linear-gradient(90deg, var(--primary), var(--primary-hover));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.14em;
+  animation: underline-sweep 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both;
+}
+
+/* Hero: soft glow fades in behind the headline */
+@keyframes glow-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+.hero::before { animation: glow-in 1.4s ease-out both; }
+
+/* Scrolling strip of business types */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+.marquee-viewport {
+  overflow: hidden;
+  margin-right: 3.5rem; /* room for the pause button */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 40s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee.is-paused .marquee-track { animation-play-state: paused; }
+@keyframes marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+.marquee-list {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding-right: 2.25rem;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.marquee-list li::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.marquee-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  transform: translateY(-50%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  cursor: pointer;
+}
+.marquee-toggle .icon { width: 16px; height: 16px; }
+.marquee-toggle .icon-play,
+.marquee.is-paused .marquee-toggle .icon-pause { display: none; }
+.marquee.is-paused .marquee-toggle .icon-play { display: block; }
+
+/* "Live demo" badge with a gently pulsing dot */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* "How it works": a line draws across the steps when they appear */
+.steps.draw-line { position: relative; }
+.steps.draw-line::before {
+  content: "";
+  position: absolute;
+  top: calc(1.5rem + 20px);
+  left: 3rem;
+  right: 3rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), rgba(16, 185, 129, 0.2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+.steps.draw-line.is-drawn::before { transform: scaleX(1); }
+.steps.draw-line .step { position: relative; z-index: 1; border-top-color: transparent; }
+.steps.draw-line .step-num { background: var(--bg); box-shadow: inset 0 0 0 2px var(--primary); }
+
+/* Floating WhatsApp button */
+.float-wa {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 56px;
+  padding: 0 1.2rem 0 1rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #062e16;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 30px -8px rgba(37, 211, 102, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s ease;
+}
+.float-wa svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.float-wa:hover { background: #3ee07a; }
+.float-wa.is-shown { opacity: 1; pointer-events: auto; transform: none; }
+.float-wa.is-shown::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  animation: wa-attention 1.6s ease-out 0.6s 3; /* pulses 3 times, then stops */
+}
+@keyframes wa-attention {
+  to { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+}
+@media (max-width: 960px) {
+  .steps.draw-line::before { display: none; }
+  .steps.draw-line .step { border-top-color: var(--border); }
+}
+@media (max-width: 640px) {
+  .float-wa { right: 1rem; padding: 0; width: 56px; justify-content: center; }
+  .float-wa-label { display: none; }
+  .site-footer { padding-bottom: 5.5rem; }
+}
+
 /* ---------- Scroll reveal (only when JS is on) ---------- */
 .js .reveal {
   opacity: 0;
@@ -663,6 +872,13 @@ a { color: inherit; }
     animation-duration: 0.01ms !important;
   }
   .js .reveal { opacity: 1; transform: none; }
+  .hero-anim, .highlight, .hero::before { animation: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .marquee-list[aria-hidden="true"], .marquee-toggle { display: none; }
+  .marquee-viewport { -webkit-mask-image: none; mask-image: none; margin-right: 0; }
+  .marquee-list { flex-wrap: wrap; justify-content: center; row-gap: 0.5rem; }
+  .live-dot::after, .float-wa.is-shown::before { animation: none; }
+  .steps.draw-line::before { transform: scaleX(1); transition: none; }
 }
 
 /* ---------- Responsive ---------- */

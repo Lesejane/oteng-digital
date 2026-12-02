@@ -45,13 +45,13 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
       <div class="container hero-inner">
-        <p class="eyebrow">Web design for South African small businesses</p>
-        <h1>Websites that bring your business <span class="highlight">more customers</span>.</h1>
-        <p class="hero-lead">
+        <p class="eyebrow hero-anim" style="--d: 0">Web design for South African small businesses</p>
+        <h1 class="hero-anim" style="--d: 1">Websites that bring your business <span class="highlight">more customers</span>.</h1>
+        <p class="hero-lead hero-anim" style="--d: 2">
           I'm Oteng. I build fast, beautiful websites that look great on every phone,
           show up on Google, and make it easy for customers to call, WhatsApp or book you.
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions hero-anim" style="--d: 3">
           <a href="#contact" class="btn btn-primary btn-lg" data-whatsapp>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
             Chat on WhatsApp
@@ -61,12 +61,32 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
-        <ul class="hero-points">
+        <ul class="hero-points hero-anim" style="--d: 4">
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live in about 7 days</li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sites from R2,500</li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Built for mobile first</li>
         </ul>
       </div>
+    </section>
+
+    <!-- ============ WHO I BUILD FOR (scrolling strip) ============ -->
+    <section class="marquee" aria-label="Types of businesses I build websites for">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <ul class="marquee-list">
+            <li>Hair salons</li><li>Restaurants</li><li>Plumbers</li><li>Electricians</li><li>Churches</li>
+            <li>Spaza &amp; retail shops</li><li>Car washes</li><li>Tutors &amp; schools</li><li>Photographers</li><li>Caterers</li>
+          </ul>
+          <ul class="marquee-list" aria-hidden="true">
+            <li>Hair salons</li><li>Restaurants</li><li>Plumbers</li><li>Electricians</li><li>Churches</li>
+            <li>Spaza &amp; retail shops</li><li>Car washes</li><li>Tutors &amp; schools</li><li>Photographers</li><li>Caterers</li>
+          </ul>
+        </div>
+      </div>
+      <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="Pause scrolling list">
+        <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+        <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+      </button>
     </section>
 
     <!-- ============ WHY ============ -->
@@ -153,7 +173,7 @@
             <img src="images/naledi-salon.jpg" alt="" width="1000" height="667" loading="lazy">
           </a>
           <div class="project-feature-body">
-            <p class="tag">Concept · Hair &amp; beauty salon</p>
+            <p class="tag"><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live demo</span> Concept · Hair &amp; beauty salon</p>
             <h3>Naledi Hair &amp; Beauty</h3>
             <p>An elegant, mobile-first website for a braids, natural hair, nails and makeup salon.</p>
             <ul class="feature-list">
@@ -173,7 +193,7 @@
             <img src="images/mama-thembis.jpg" alt="" width="1000" height="1500" loading="lazy">
           </a>
           <div class="project-feature-body">
-            <p class="tag">Concept · Restaurant &amp; takeaway</p>
+            <p class="tag"><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live demo</span> Concept · Restaurant &amp; takeaway</p>
             <h3>Mama Thembi's Kitchen</h3>
             <p>A bold, appetising website for a shisanyama and home-cooking restaurant.</p>
             <ul class="feature-list">
@@ -193,7 +213,7 @@
             <img src="images/kgosi-plumbing.jpg" alt="" width="1000" height="754" loading="lazy">
           </a>
           <div class="project-feature-body">
-            <p class="tag">Concept · Plumber &amp; home services</p>
+            <p class="tag"><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live demo</span> Concept · Plumber &amp; home services</p>
             <h3>Kgosi Plumbing &amp; Geysers</h3>
             <p>A trustworthy, conversion-focused website for a 24/7 emergency plumbing business.</p>
             <ul class="feature-list">
@@ -278,7 +298,7 @@
           <h2>From chat to live website in 4 steps</h2>
         </div>
 
-        <ol class="steps">
+        <ol class="steps draw-line">
           <li class="step reveal">
             <span class="step-num">1</span>
             <h3>Free chat</h3>
@@ -362,6 +382,12 @@
       <p><a href="https://github.com/Lesejane" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp button (appears after the hero) -->
+  <a href="#contact" class="float-wa" data-whatsapp aria-label="Chat with Oteng on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <span class="float-wa-label">Chat with me</span>
+  </a>
 
   <script src="script.js"></script>
 </body>

@@ -286,7 +286,106 @@
 
         <p class="care-note reveal">
           <strong>Website Care plan, R350/month:</strong> hosting help, updates to text, photos and prices, and backups. Optional, cancel anytime.
+          <a class="calc-link" href="#calculator">Not sure which to choose? Work out your price &darr;</a>
         </p>
+
+        <!-- ============ COST CALCULATOR ============ -->
+        <div class="calc" id="calculator">
+          <div class="section-head reveal">
+            <p class="eyebrow">Price calculator</p>
+            <h2>What will my website cost?</h2>
+            <p class="section-lead">Choose what you need and see your estimate instantly. Then send it to me on WhatsApp with one tap.</p>
+          </div>
+
+          <div class="calc-grid">
+            <form class="calc-form reveal" id="calc-form" aria-label="Website price calculator">
+              <fieldset>
+                <legend><span class="calc-step">1</span> Choose your package</legend>
+                <div class="calc-options">
+                  <label class="option">
+                    <input type="radio" name="package" value="starter" data-price="2500" data-label="Starter" checked>
+                    <span class="option-box">
+                      <span class="option-title">Starter <strong>R2,500</strong></span>
+                      <span class="option-desc">One-page website</span>
+                    </span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="package" value="business" data-price="5500" data-label="Business">
+                    <span class="option-box">
+                      <span class="option-title">Business <strong>R5,500</strong></span>
+                      <span class="option-desc">Up to 5 pages, gallery &amp; form</span>
+                    </span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="package" value="shop" data-price="9500" data-label="Online Shop">
+                    <span class="option-box">
+                      <span class="option-title">Online Shop <strong>R9,500</strong></span>
+                      <span class="option-desc">Sell products online</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend><span class="calc-step">2</span> Add extras <span class="optional">(optional)</span></legend>
+                <div class="calc-extras">
+                  <label class="check">
+                    <input type="checkbox" name="extra" data-price="1200" data-label="Online booking">
+                    <span><strong>Online booking</strong> <em>+R1,200</em><small>Customers choose a time slot and book themselves</small></span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="extra" data-price="800" data-label="Logo design">
+                    <span><strong>Logo design</strong> <em>+R800</em><small>A simple, professional logo for your business</small></span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="extra" data-price="600" data-label="Website text written for me">
+                    <span><strong>I write your text</strong> <em>+R600</em><small>Clear, friendly wording that sells</small></span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="extra" data-price="1000" data-label="Rush delivery (3 days)">
+                    <span><strong>Rush delivery</strong> <em>+R1,000</em><small>Your site live in about 3 days</small></span>
+                  </label>
+                </div>
+
+                <div class="pages-row" id="pages-row">
+                  <div>
+                    <span class="pages-label" id="pages-label"><strong>Extra pages</strong> <em>+R450 each</em></span>
+                    <small class="pages-hint" id="pages-hint">Beyond the pages in your package</small>
+                  </div>
+                  <div class="stepper" role="group" aria-labelledby="pages-label">
+                    <button type="button" class="stepper-btn" data-step="-1" aria-label="Remove an extra page">&minus;</button>
+                    <output id="pages-count" aria-live="polite">0</output>
+                    <button type="button" class="stepper-btn" data-step="1" aria-label="Add an extra page">+</button>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend><span class="calc-step">3</span> Ongoing help <span class="optional">(optional)</span></legend>
+                <label class="check">
+                  <input type="checkbox" name="care" id="care" data-price="350">
+                  <span><strong>Website Care plan</strong> <em>R350/month</em><small>Updates, backups and help whenever you need it</small></span>
+                </label>
+              </fieldset>
+            </form>
+
+            <aside class="calc-summary reveal" aria-labelledby="summary-title">
+              <h3 id="summary-title">Your estimate</h3>
+              <ul class="summary-lines" id="summary-lines"></ul>
+              <div class="summary-total">
+                <span>Once-off total</span>
+                <strong id="calc-total" aria-live="polite">R2,500</strong>
+              </div>
+              <p class="summary-monthly" id="calc-monthly" hidden></p>
+              <p class="summary-deposit" id="calc-deposit">Pay 50% (R1,250) to start, the rest when you're happy.</p>
+              <a href="#contact" class="btn btn-primary btn-block btn-lg" id="calc-send">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Send this estimate on WhatsApp
+              </a>
+              <p class="summary-note">This is an estimate. I'll confirm your final price after a quick, free chat.</p>
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
 

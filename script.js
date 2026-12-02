@@ -131,13 +131,128 @@ const CONTACT = {
     if (btn) btn.classList.add("is-shown");
     return;
   }
+  const calculator = document.getElementById("calculator");
   let heroVisible = true;
   let contactVisible = false;
-  const update = () => btn.classList.toggle("is-shown", !heroVisible && !contactVisible);
+  let calcVisible = false;
+  const update = () => btn.classList.toggle("is-shown", !heroVisible && !contactVisible && !calcVisible);
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
   if (contact) {
     new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; update(); }, { threshold: 0.3 }).observe(contact);
   }
+  // the calculator has its own WhatsApp button, so keep the corner free there
+  if (calculator) {
+    new IntersectionObserver(([e]) => { calcVisible = e.isIntersecting; update(); }).observe(calculator);
+  }
+})();
+
+/* ---------- Price calculator ----------
+   To change prices, edit the data-price numbers in index.html
+   (and EXTRA_PAGE_PRICE below).
+*/
+(function setUpCalculator() {
+  const form = document.getElementById("calc-form");
+  if (!form) return;
+
+  const EXTRA_PAGE_PRICE = 450;
+  const MAX_EXTRA_PAGES = 10;
+
+  const linesEl = document.getElementById("summary-lines");
+  const totalEl = document.getElementById("calc-total");
+  const monthlyEl = document.getElementById("calc-monthly");
+  const depositEl = document.getElementById("calc-deposit");
+  const sendBtn = document.getElementById("calc-send");
+  const pagesRow = document.getElementById("pages-row");
+  const pagesHint = document.getElementById("pages-hint");
+  const pagesOut = document.getElementById("pages-count");
+  const [minusBtn, plusBtn] = pagesRow.querySelectorAll(".stepper-btn");
+  let extraPages = 0;
+  let lastTotal = null;
+
+  const rand = (n) => "R" + n.toLocaleString("en-US");
+
+  function addLine(label, amount) {
+    const li = document.createElement("li");
+    const a = document.createElement("span");
+    const b = document.createElement("span");
+    a.textContent = label;
+    b.textContent = amount;
+    li.append(a, b);
+    linesEl.appendChild(li);
+  }
+
+  function update() {
+    const pkg = form.querySelector('input[name="package"]:checked');
+    const isStarter = pkg.value === "starter";
+
+    // Starter is a one-page site, so extra pages only apply to bigger packages
+    if (isStarter) extraPages = 0;
+    pagesRow.classList.toggle("is-disabled", isStarter);
+    pagesHint.textContent = isStarter
+      ? "Choose Business or Online Shop to add pages"
+      : "Beyond the pages in your package";
+    minusBtn.disabled = isStarter || extraPages === 0;
+    plusBtn.disabled = isStarter || extraPages >= MAX_EXTRA_PAGES;
+    pagesOut.textContent = String(extraPages);
+
+    linesEl.textContent = "";
+    const pkgPrice = Number(pkg.dataset.price);
+    let total = pkgPrice;
+    addLine(`${pkg.dataset.label} package`, rand(pkgPrice));
+
+    const extras = [...form.querySelectorAll('input[name="extra"]:checked')];
+    extras.forEach((x) => {
+      const price = Number(x.dataset.price);
+      total += price;
+      addLine(x.dataset.label, rand(price));
+    });
+
+    if (extraPages > 0) {
+      const price = extraPages * EXTRA_PAGE_PRICE;
+      total += price;
+      addLine(`${extraPages} extra page${extraPages > 1 ? "s" : ""}`, rand(price));
+    }
+
+    const care = document.getElementById("care").checked;
+    monthlyEl.hidden = !care;
+    monthlyEl.textContent = care ? "+ Website Care plan: R350/month" : "";
+
+    totalEl.textContent = rand(total);
+    depositEl.textContent = `Pay 50% (${rand(Math.round(total / 2))}) to start, the rest when you're happy.`;
+    if (lastTotal !== null && lastTotal !== total) {
+      totalEl.classList.remove("bump");
+      void totalEl.offsetWidth; // restart the little "bump" animation
+      totalEl.classList.add("bump");
+    }
+    lastTotal = total;
+
+    // Build the WhatsApp message
+    const parts = [
+      "Hi Oteng, I used the price calculator on your website.",
+      `Package: ${pkg.dataset.label} (${rand(pkgPrice)})`,
+    ];
+    if (extras.length) parts.push(`Extras: ${extras.map((x) => x.dataset.label).join(", ")}`);
+    if (extraPages > 0) parts.push(`Extra pages: ${extraPages}`);
+    if (care) parts.push("Website Care plan: yes (R350/month)");
+    parts.push(`Estimated total: ${rand(total)}`);
+    parts.push("Can we chat about my website?");
+
+    if (CONTACT.whatsapp) {
+      sendBtn.href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(parts.join("\n"))}`;
+      sendBtn.target = "_blank";
+      sendBtn.rel = "noopener";
+    }
+  }
+
+  form.addEventListener("change", update);
+  pagesRow.addEventListener("click", (e) => {
+    const btn = e.target.closest(".stepper-btn");
+    if (!btn || btn.disabled) return;
+    extraPages = Math.min(MAX_EXTRA_PAGES, Math.max(0, extraPages + Number(btn.dataset.step)));
+    update();
+  });
+
+  update();
 })();
 
 /* ---------- Footer year ---------- */
